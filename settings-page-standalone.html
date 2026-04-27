@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>筛选字段设置 · 朝聘</title>
+  <!-- GitHub Pages：请用「仓库内本文件的实际 URL」访问，例如 https://用户名.github.io/仓库名/settings-page-standalone.html；项目站点若只部署了根目录 index.html，直接访问 /settings 会 404，属静态托管限制，非本文件错误。 -->
+  <style>
+    :root {
+      --font-sans: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-display: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --surface: oklch(0.99 0.004 95);
+      --surface-2: oklch(0.97 0.008 95);
+      --border: oklch(0.9 0.012 95);
+      --muted: oklch(0.52 0.02 260);
+      --fg: oklch(0.22 0.02 260);
+      --fg-soft: oklch(0.38 0.02 260);
+      --brand: oklch(0.52 0.14 35);
+      --brand-hover: oklch(0.46 0.14 35);
+      --brand-soft: oklch(0.94 0.04 55);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-wrap { flex-wrap: wrap; }
+    .inline-flex { display: inline-flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .shrink-0 { flex-shrink: 0; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-6 { gap: 1.5rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .ml-auto { margin-left: auto; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-\[220px\] { max-width: 220px; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[6rem\] { min-width: 6rem; }
+    .flex-1 { flex: 1 1 0%; }
+    .h-14 { height: 3.5rem; }
+    .h-8 { height: 2rem; }
+    .w-8 { width: 2rem; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .z-\[100\] { z-index: 100; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-l-2xl { border-top-left-radius: 1rem; border-bottom-left-radius: 1rem; }
+    .border { border: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .bg-surface { background: var(--surface); }
+    .bg-surface-2 { background: var(--surface-2); }
+    .bg-brand { background: var(--brand); }
+    .bg-brand-soft { background: var(--brand-soft); }
+    .bg-brand-soft\/80 { background: color-mix(in oklch, var(--brand-soft), transparent 20%); }
+    .bg-fg\/20 { background: color-mix(in oklch, var(--fg), transparent 80%); }
+    .text-white { color: #fff; }
+    .text-fg { color: var(--fg); }
+    .text-fg-soft { color: var(--fg-soft); }
+    .text-muted { color: var(--muted); }
+    .text-brand { color: var(--brand); }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-display { font-family: var(--font-display); }
+    .leading-snug { line-height: 1.375; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .uppercase { text-transform: uppercase; }
+    .max-w-\[4\.5rem\] { max-width: 4.5rem; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-left { text-align: left; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pl-1 { padding-left: 0.25rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+    .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+    .overflow-y-auto { overflow-y: auto; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .hidden { display: none; }
+    .cursor-pointer { cursor: pointer; }
+    .opacity-40 { opacity: 0.4; }
+    .opacity-60 { opacity: 0.6; }
+    .underline { text-decoration: underline; }
+    .decoration-dotted { text-decoration-style: dotted; }
+
+    .space-y-10 > * + * { margin-top: 2.5rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .list-plain { list-style: none; margin: 0; padding: 0; }
+
+    .header-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklch, var(--surface), transparent 10%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hover\:bg-surface-2:hover { background: var(--surface-2); }
+    .hover\:bg-brand-soft:hover { background: var(--brand-soft); }
+    .hover\:text-fg:hover { color: var(--fg); }
+    .hover\:underline:hover { text-decoration: underline; }
+    .hover\:text-brand:hover { color: var(--brand); }
+    .hover\:bg-brand-hover:hover { background: var(--brand-hover); }
+    .hover\:bg-border:hover { background: var(--border); }
+
+    .nav-active { background: var(--brand-soft); color: var(--brand); }
+    .nav-inactive { color: var(--fg-soft); }
+
+    .inp-xl {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      outline: none;
+    }
+    .inp-xl:focus { box-shadow: 0 0 0 2px var(--brand); }
+    .inp-lg {
+      width: 100%;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.375rem 0.5rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      outline: none;
+    }
+    .inp-lg:focus { box-shadow: 0 0 0 2px var(--brand); }
+    .ta-lg {
+      width: 100%;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.375rem 0.5rem;
+      font-size: 0.875rem;
+      color: var(--fg);
+      resize: vertical;
+      outline: none;
+    }
+    .ta-lg:focus { box-shadow: 0 0 0 2px var(--brand); }
+    code.inline-code {
+      border-radius: 0.25rem;
+      background: var(--surface-2);
+      padding: 0 0.25rem;
+      font-size: 0.875em;
+    }
+    .chk { border-radius: 0.25rem; border: 1px solid var(--border); }
+
+    .settings-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 1024px) {
+      .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .mascot-wrap {
+      position: fixed;
+      top: 50%;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(-50%);
+    }
+    .mascot-wrap.right { right: 0; align-items: flex-end; }
+    .mascot-wrap.left { left: 0; align-items: flex-start; }
+    .mascot-btn {
+      display: block;
+      border: 1px solid color-mix(in oklch, var(--border), transparent 40%);
+      background: var(--surface);
+      padding: 0.25rem;
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      outline: none;
+      border-radius: 0.5rem;
+    }
+    .drop-shadow-md { filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06)); }
+
+    @keyframes mascot-jump-right {
+      0%, 100% { transform: translateY(-50%) translateX(0) scale(1); }
+      40% { transform: translateY(-50%) translateX(-7rem) scale(1.06); }
+      65% { transform: translateY(-50%) translateX(-3rem) scale(1.02); }
+    }
+    @keyframes mascot-jump-left {
+      0%, 100% { transform: translateY(-50%) translateX(0) scale(1); }
+      40% { transform: translateY(-50%) translateX(7rem) scale(1.06); }
+      65% { transform: translateY(-50%) translateX(3rem) scale(1.02); }
+    }
+    .animate-mascot-jump-right { animation: mascot-jump-right 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-mascot-jump-left { animation: mascot-jump-left 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    .agent-dock-outer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .agent-dock-outer { align-items: center; padding: 1rem; }
+      .sm\:block { display: block !important; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+    .hidden { display: none; }
+
+    .shrink-dot { height: 0.375rem; width: 0.375rem; flex-shrink: 0; border-radius: 9999px; background: currentColor; }
+    .flex-gap-2\.5 { display: flex; gap: 0.625rem; }
+    .mt-dot { margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="min-h-screen flex flex-col">
+    <header class="header-bar">
+      <div class="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
+        <a href="#" class="flex items-center gap-2 shrink-0">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-white shadow-sm">朝</span>
+          <span class="font-display text-lg font-semibold text-fg tracking-tight">朝聘</span>
+        </a>
+        <p class="hidden text-xs text-muted sm:block max-w-[220px] leading-snug">硬性条件 + 测评成绩，一体化筛选</p>
+        <nav class="ml-auto flex items-center gap-1">
+          <a href="#" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors nav-inactive hover:bg-surface-2 hover:text-fg">总览</a>
+          <a href="#" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors nav-inactive hover:bg-surface-2 hover:text-fg">候选人</a>
+          <a href="#" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors nav-inactive hover:bg-surface-2 hover:text-fg">流程看板</a>
+          <a href="#" class="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors nav-active" aria-current="page">筛选字段设置</a>
+          <button type="button" id="btn-open-agent" class="rounded-lg px-3 py-1.5 text-sm font-medium text-brand hover:bg-brand-soft transition-colors">筛选助手</button>
+          <button type="button" id="btn-open-about" class="rounded-lg px-3 py-1.5 text-sm font-medium text-fg-soft hover:bg-surface-2 hover:text-fg transition-colors">简介</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <div id="settings-root" class="space-y-10">
+        <div>
+          <h1 class="font-display text-xl font-semibold text-fg">筛选字段设置</h1>
+          <p class="mt-1 text-sm text-muted">
+            仅<strong class="text-fg">勾选「在候选人中显示」</strong>的字段/测评会出现在候选人列表、筛选与编辑里；取消勾选即隐藏。修改后请到候选人页刷新。
+          </p>
+        </div>
+
+        <p id="settings-msg" class="rounded-xl bg-brand-soft/80 px-3 py-2 text-sm text-brand" style="display: none"></p>
+
+        <section class="rounded-2xl border bg-surface p-5">
+          <h2 class="font-display text-base font-semibold text-fg">Agent 通知邮件</h2>
+          <p class="mt-1 text-xs text-muted">
+            Agent 在「简历通过 / 简历未通过 / 性格未过线进人才库」时会发信（需配置 SMTP）。正文可用占位符
+            <code class="inline-code">{{name}}</code>。保存后筛选助手运行日志中会逐条显示「已发送 / 未发（未配置
+            SMTP）/ 发送失败」。
+          </p>
+          <div class="mt-4 space-y-4 text-sm">
+            <div class="rounded-xl border bg-surface-2 p-3">
+              <p class="text-xs font-medium text-fg-soft">简历条件通过</p>
+              <input id="m-pass-sub" class="inp-lg mt-2 w-full" placeholder="主题" />
+              <textarea id="m-pass-body" rows="4" class="ta-lg mt-2 w-full"></textarea>
+            </div>
+            <div class="rounded-xl border bg-surface-2 p-3">
+              <p class="text-xs font-medium text-fg-soft">简历条件未通过</p>
+              <input id="m-fail-sub" class="inp-lg mt-2 w-full" />
+              <textarea id="m-fail-body" rows="4" class="ta-lg mt-2 w-full"></textarea>
+            </div>
+            <div class="rounded-xl border bg-surface-2 p-3">
+              <p class="text-xs font-medium text-fg-soft">性格未过线 → 人才库</p>
+              <input id="m-pool-sub" class="inp-lg mt-2 w-full" />
+              <textarea id="m-pool-body" rows="4" class="ta-lg mt-2 w-full"></textarea>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-mail-save" class="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover disabled:opacity-60">保存邮件模板</button>
+              <button type="button" id="btn-mail-reset" class="rounded-xl border px-4 py-2 text-sm font-medium text-fg hover:bg-surface-2">恢复默认文案</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-grid">
+          <div class="rounded-2xl border bg-surface p-5">
+            <h2 class="font-display text-base font-semibold text-fg">自定义字段</h2>
+            <ul id="field-list" class="mt-4 space-y-2 text-sm list-plain"></ul>
+            <div class="mt-6 space-y-3 border-t pt-5">
+              <input id="new-field-label" class="inp-xl" placeholder="字段名称，例如：期望职级" />
+              <select id="new-field-type" class="inp-xl">
+                <option value="TEXT">文本（筛选为完全匹配）</option>
+                <option value="NUMBER">数字（筛选为区间）</option>
+                <option value="SELECT">选项（下拉）</option>
+              </select>
+              <input id="new-field-options" class="inp-xl" placeholder="选项，用逗号分隔" style="display: none" />
+              <button type="button" id="btn-add-field" class="w-full rounded-xl bg-brand py-2.5 text-sm font-medium text-white hover:bg-brand-hover">添加字段</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border bg-surface p-5">
+            <h2 class="font-display text-base font-semibold text-fg">测评项</h2>
+            <ul id="assess-list" class="mt-4 space-y-2 text-sm list-plain"></ul>
+            <div class="mt-6 space-y-3 border-t pt-5">
+              <input id="new-assess-label" class="inp-xl" placeholder="测评名称，例如：性格测试" />
+              <div>
+                <label class="text-xs font-medium text-fg-soft">量表满分</label>
+                <input id="new-assess-max" type="number" min="1" max="1000" class="inp-xl mt-1 w-full" value="100" />
+              </div>
+              <button type="button" id="btn-add-assess" class="w-full rounded-xl border py-2.5 text-sm font-medium text-fg hover:bg-surface-2">添加测评</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t py-4 text-center text-xs text-muted">朝聘 · 个人作品集演示</footer>
+  </div>
+
+  <div id="mascot-root" class="mascot-wrap right">
+    <button type="button" id="mascot-btn" class="mascot-btn" aria-label="打开筛选助手（噜噜）">
+      <svg id="mascot-svg" width="44" height="72" viewBox="0 0 88 96" class="drop-shadow-md" style="transition: width 0.3s ease, height 0.3s ease" aria-hidden="true">
+        <defs>
+          <linearGradient id="mw-fur" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#ea580c" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="44" cy="88" rx="28" ry="8" fill="black" opacity="0.1" />
+        <g id="mascot-g" style="transform: translateY(6px); transition: transform 0.35s ease">
+          <path d="M12 38 Q8 12 26 18 Q44 4 62 18 Q80 12 76 38 Q84 58 44 70 Q4 58 12 38 Z" fill="url(#mw-fur)" />
+          <ellipse cx="28" cy="30" rx="10" ry="14" fill="#fed7aa" opacity="0.95" />
+          <ellipse cx="60" cy="30" rx="10" ry="14" fill="#fed7aa" opacity="0.95" />
+          <circle cx="34" cy="42" r="4" fill="#1f2937" />
+          <circle cx="54" cy="42" r="4" fill="#1f2937" />
+        </g>
+      </svg>
+    </button>
+    <span id="mascot-hint" class="mt-1 max-w-[4.5rem] text-[10px] leading-tight text-muted text-right pr-1">噜噜 · 探头 · 悬停全身 · 点按打开</span>
+    <button type="button" id="mascot-side" class="mt-1 text-[10px] text-muted underline decoration-dotted hover:text-fg text-right pr-1" style="background: none; border: none; padding: 0">换到左侧</button>
+  </div>
+
+  <div id="about-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display: none" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <button type="button" class="absolute inset-0 bg-fg/20" style="backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border: none; cursor: pointer" id="about-backdrop" aria-label="关闭"></button>
+    <div class="relative w-full max-w-md rounded-2xl border bg-surface-2 p-6 shadow-xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wide text-muted">产品简介</p>
+          <h2 id="about-title" class="mt-1 font-display text-xl font-semibold text-fg">朝聘</h2>
+        </div>
+        <button type="button" id="about-close" class="rounded-lg p-1.5 text-muted hover:bg-border hover:text-fg" aria-label="关闭">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <ul class="mt-5 space-y-3 text-sm leading-relaxed text-fg-soft list-plain">
+        <li class="flex-gap-2.5">
+          <span class="shrink-dot mt-dot opacity-40" aria-hidden="true"></span>
+          <span>筛选规则和 Agent 行为均可自定义，适配不同招聘流程。支持按学历、年限、笔试/机试成绩等多维度组合筛选，结果实时生效。</span>
+        </li>
+        <li class="flex-gap-2.5">
+          <span class="shrink-dot mt-dot opacity-40" aria-hidden="true"></span>
+          <span>内置招聘 Agent，可自动完成简历初筛与面试邀约邮件发送。</span>
+        </li>
+        <li class="flex-gap-2.5">
+          <span class="shrink-dot mt-dot opacity-40" aria-hidden="true"></span>
+          <span>通过链接在线访问，无需部署，即开即用。</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="agent-modal" class="fixed inset-0 z-50 agent-dock-outer" style="display: none">
+    <button type="button" class="absolute inset-0 bg-fg/20" style="backdrop-filter: blur(1px); border: none; cursor: pointer" id="agent-backdrop" aria-label="关闭"></button>
+    <div class="relative flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border bg-surface shadow-2xl">
+      <header class="flex items-center justify-between border-b px-4 py-3" style="background: color-mix(in oklch, var(--brand-soft), transparent 50%)">
+        <div>
+          <p class="text-xs font-medium text-brand">初筛 Agent</p>
+          <p class="text-sm font-semibold text-fg">噜噜 · 简历助手</p>
+        </div>
+        <button type="button" id="agent-close" class="rounded-lg p-1 text-muted hover:bg-surface-2" aria-label="关闭">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </header>
+      <div class="flex-1 space-y-4 overflow-y-auto p-4 text-sm">
+        <p class="rounded-lg bg-surface-2 px-3 py-2 text-xs text-fg-soft">
+          打开方式：<strong class="text-fg">顶栏「筛选助手」</strong> 或点侧栏吉祥物「噜噜」。Agent 在简历通过/未通过、性格未过线时会发通知邮件，正文在「筛选字段设置 → Agent
+          通知邮件」编辑；需配置 SMTP（SMTP_HOST / SMTP_USER / SMTP_PASS 等）。运行后下方日志每人均含一行「邮件：已发送 / 未发（未配置
+          SMTP）/ 发送失败…」。
+        </p>
+        <p class="text-xs text-muted" style="margin: 0">本页为离线静态复刻；Agent 自动运行与日志未连接服务器。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+
+  var LS_KEY = "chaopin_settings_standalone_v1";
+
+  var MAIL_DEFAULTS = {
+    resumePassSubject: "【朝聘】简历初筛已通过",
+    resumePassBody: "{{name}} 您好，\n\n您的简历已通过初筛，请注意接听 HR 来电。\n\n—— 朝聘（自动通知）",
+    resumeFailSubject: "【朝聘】简历初筛结果",
+    resumeFailBody: "{{name}} 您好，\n\n感谢投递。经评估，本次与岗位匹配度不足，未能进入下一环节。遗憾未能同行，祝您早日找到合适机会。\n\n—— 朝聘（自动通知）",
+    talentPoolSubject: "【朝聘】测评结果通知",
+    talentPoolBody: "{{name}} 您好，\n\n感谢参与测评。本次测评结果未达岗位当前要求，已将您的资料纳入我司人才库，后续有合适机会可能会与您联系。\n\n—— 朝聘（自动通知）"
+  };
+
+  var DEFAULT_FIELDS = [
+    { id: "fld-education", key: "education", label: "学历", type: "SELECT",
+      options: JSON.stringify(["专科", "本科", "硕士", "博士"]), numberMin: null, numberMax: null, inUse: true, sortOrder: 0 },
+    { id: "fld-years", key: "years", label: "工作年限", type: "NUMBER",
+      options: null, numberMin: null, numberMax: null, inUse: true, sortOrder: 1 },
+    { id: "fld-city", key: "city", label: "期望城市", type: "TEXT",
+      options: null, numberMin: null, numberMax: null, inUse: true, sortOrder: 2 }
+  ];
+  var DEFAULT_ASSESS = [
+    { id: "ass-written", key: "written", label: "笔试", maxScore: 100, inUse: true, sortOrder: 0 },
+    { id: "ass-coding", key: "coding", label: "机试", maxScore: 100, inUse: true, sortOrder: 1 },
+    { id: "ass-personality", key: "personality", label: "性格测试", maxScore: 100, inUse: true, sortOrder: 2 }
+  ];
+
+  var state = {
+    fields: [],
+    assessments: [],
+    emailNotify: {}
+  };
+
+  var editFieldId = null;
+  var editLabel = "";
+  var editOptions = "";
+  var editNumMin = "";
+  var editNumMax = "";
+
+  function parseSelectOptions(options) {
+    if (!options) return [];
+    try {
+      var v = JSON.parse(options);
+      return Array.isArray(v) ? v.map(String) : [];
+    } catch (e) { return []; }
+  }
+
+  function slugKey(label) {
+    var base = String(label).trim().toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_\u4e00-\u9fff]/g, "");
+    return base || ("field_" + Date.now());
+  }
+
+  function slugKeyAssess(label) {
+    var base = String(label).trim().toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_\u4e00-\u9fff]/g, "");
+    return base || ("test_" + Date.now());
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) { return null; }
+  }
+
+  function saveState() {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      fields: state.fields,
+      assessments: state.assessments,
+      emailNotify: state.emailNotify
+    }));
+  }
+
+  function typeLabel(t) {
+    if (t === "SELECT") return "选项";
+    if (t === "NUMBER") return "数字";
+    return "文本";
+  }
+
+  function setMsg(text) {
+    var el = document.getElementById("settings-msg");
+    if (!text) {
+      el.style.display = "none";
+      el.textContent = "";
+      return;
+    }
+    el.style.display = "block";
+    el.textContent = text;
+  }
+
+  function syncMailInputs() {
+    var e = state.emailNotify || {};
+    document.getElementById("m-pass-sub").value = e.resumePassSubject != null ? e.resumePassSubject : MAIL_DEFAULTS.resumePassSubject;
+    document.getElementById("m-pass-body").value = e.resumePassBody != null ? e.resumePassBody : MAIL_DEFAULTS.resumePassBody;
+    document.getElementById("m-fail-sub").value = e.resumeFailSubject != null ? e.resumeFailSubject : MAIL_DEFAULTS.resumeFailSubject;
+    document.getElementById("m-fail-body").value = e.resumeFailBody != null ? e.resumeFailBody : MAIL_DEFAULTS.resumeFailBody;
+    document.getElementById("m-pool-sub").value = e.talentPoolSubject != null ? e.talentPoolSubject : MAIL_DEFAULTS.talentPoolSubject;
+    document.getElementById("m-pool-body").value = e.talentPoolBody != null ? e.talentPoolBody : MAIL_DEFAULTS.talentPoolBody;
+  }
+
+  function readMailFromInputs() {
+    return {
+      resumePassSubject: document.getElementById("m-pass-sub").value.trim(),
+      resumePassBody: document.getElementById("m-pass-body").value,
+      resumeFailSubject: document.getElementById("m-fail-sub").value.trim(),
+      resumeFailBody: document.getElementById("m-fail-body").value,
+      talentPoolSubject: document.getElementById("m-pool-sub").value.trim(),
+      talentPoolBody: document.getElementById("m-pool-body").value
+    };
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderFields() {
+    var ul = document.getElementById("field-list");
+    ul.innerHTML = "";
+    if (state.fields.length === 0) {
+      ul.innerHTML = '<li class="text-muted">暂无字段</li>';
+      return;
+    }
+    state.fields.slice().sort(function (a, b) { return a.sortOrder - b.sortOrder; }).forEach(function (f) {
+      var li = document.createElement("li");
+      li.className = "rounded-xl bg-surface-2 px-3 py-2";
+      var editing = editFieldId === f.id;
+      var inner = '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<span class="font-medium text-fg">' + escapeHtml(f.label) + "</span>" +
+        '<span class="flex flex-wrap items-center gap-2 text-xs text-muted">' +
+        "<span>" + escapeHtml(f.key) + " · " + typeLabel(f.type) + "</span>" +
+        '<label class="inline-flex cursor-pointer items-center gap-1.5 text-fg-soft">' +
+        '<input type="checkbox" class="chk" data-field-inuse="' + escapeHtml(f.id) + '"' + (f.inUse !== false ? " checked" : "") + "/>" +
+        "在候选人中显示</label>" +
+        '<button type="button" class="text-brand hover:underline" data-field-edit="' + escapeHtml(f.id) + '">编辑</button>' +
+        '<button type="button" class="text-muted hover:text-brand" data-field-del="' + escapeHtml(f.id) + '">删除</button>' +
+        "</span></div>";
+      if (editing) {
+        inner += '<div class="mt-3 space-y-2 border-t pt-3">' +
+          '<input class="inp-lg ed-lbl" data-fid="' + escapeHtml(f.id) + '" value="' + escapeHtml(editLabel) + '" placeholder="显示名称"/>';
+        if (f.type === "SELECT") {
+          inner += '<input class="inp-lg ed-opt" placeholder="选项，逗号分隔" value="' + escapeHtml(editOptions) + '"/>';
+        }
+        if (f.type === "NUMBER") {
+          inner += '<div class="flex flex-wrap gap-2">' +
+            '<input type="number" class="inp-lg min-w-[6rem] flex-1 ed-nmin" placeholder="建议最小" value="' + escapeHtml(editNumMin) + '"/>' +
+            '<input type="number" class="inp-lg min-w-[6rem] flex-1 ed-nmax" placeholder="建议最大" value="' + escapeHtml(editNumMax) + '"/>' +
+            "</div>";
+        }
+        inner += '<div class="flex gap-2">' +
+          '<button type="button" class="rounded-lg bg-brand px-3 py-1 text-xs font-medium text-white" data-field-save="' + escapeHtml(f.id) + '">保存</button>' +
+          '<button type="button" class="rounded-lg border px-3 py-1 text-xs" data-field-cancel>取消</button>' +
+          "</div></div>";
+      }
+      li.innerHTML = inner;
+      ul.appendChild(li);
+    });
+
+    ul.querySelectorAll("[data-field-inuse]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var id = cb.getAttribute("data-field-inuse");
+        var f = state.fields.find(function (x) { return x.id === id; });
+        if (f) {
+          f.inUse = cb.checked;
+          saveState();
+          setMsg(null);
+        }
+      });
+    });
+    ul.querySelectorAll("[data-field-edit]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-field-edit");
+        var f = state.fields.find(function (x) { return x.id === id; });
+        if (!f) return;
+        setMsg(null);
+        editFieldId = f.id;
+        editLabel = f.label;
+        editOptions = parseSelectOptions(f.options).join("，");
+        editNumMin = f.numberMin != null ? String(f.numberMin) : "";
+        editNumMax = f.numberMax != null ? String(f.numberMax) : "";
+        renderFields();
+      });
+    });
+    ul.querySelectorAll("[data-field-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-field-del");
+        var f = state.fields.find(function (x) { return x.id === id; });
+        if (!f) return;
+        if (!confirm("确定删除字段「" + f.label + "」？已有候选人上的该字段值会一并删除。")) return;
+        setMsg(null);
+        state.fields = state.fields.filter(function (x) { return x.id !== id; });
+        if (editFieldId === id) editFieldId = null;
+        saveState();
+        renderFields();
+      });
+    });
+    ul.querySelectorAll("[data-field-save]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-field-save");
+        var f = state.fields.find(function (x) { return x.id === id; });
+        if (!f) return;
+        var li = btn.closest("li");
+        var lblInp = li.querySelector(".ed-lbl");
+        var label = lblInp ? lblInp.value.trim() : "";
+        if (!label) {
+          setMsg("显示名称不能为空");
+          return;
+        }
+        f.label = label;
+        if (f.type === "SELECT") {
+          var oInp = li.querySelector(".ed-opt");
+          var arr = (oInp ? oInp.value : "").split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+          f.options = JSON.stringify(arr);
+        }
+        if (f.type === "NUMBER") {
+          var mn = li.querySelector(".ed-nmin");
+          var mx = li.querySelector(".ed-nmax");
+          f.numberMin = mn && mn.value.trim() !== "" ? Number(mn.value) : null;
+          f.numberMax = mx && mx.value.trim() !== "" ? Number(mx.value) : null;
+        }
+        editFieldId = null;
+        saveState();
+        setMsg(null);
+        renderFields();
+      });
+    });
+    var cancelBtn = ul.querySelector("[data-field-cancel]");
+    if (cancelBtn) {
+      cancelBtn.addEventListener("click", function () {
+        editFieldId = null;
+        setMsg(null);
+        renderFields();
+      });
+    }
+  }
+
+  function renderAssessments() {
+    var ul = document.getElementById("assess-list");
+    ul.innerHTML = "";
+    if (state.assessments.length === 0) {
+      ul.innerHTML = '<li class="text-muted">暂无测评</li>';
+      return;
+    }
+    state.assessments.slice().sort(function (a, b) { return a.sortOrder - b.sortOrder; }).forEach(function (a) {
+      var li = document.createElement("li");
+      li.className = "flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-2 px-3 py-2";
+      li.innerHTML =
+        '<span class="font-medium text-fg">' + escapeHtml(a.label) + "</span>" +
+        '<span class="flex flex-wrap items-center gap-2 text-xs text-muted">' +
+        "<span>" + escapeHtml(a.key) + " · 满分 " + a.maxScore + "</span>" +
+        '<label class="inline-flex cursor-pointer items-center gap-1.5 text-fg-soft">' +
+        '<input type="checkbox" class="chk" data-ass-inuse="' + escapeHtml(a.id) + '"' + (a.inUse !== false ? " checked" : "") + "/>" +
+        "在候选人中显示</label>" +
+        '<button type="button" class="text-muted hover:text-brand" data-ass-del="' + escapeHtml(a.id) + '">删除</button>' +
+        "</span>";
+      ul.appendChild(li);
+    });
+    ul.querySelectorAll("[data-ass-inuse]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var id = cb.getAttribute("data-ass-inuse");
+        var a = state.assessments.find(function (x) { return x.id === id; });
+        if (a) {
+          a.inUse = cb.checked;
+          saveState();
+          setMsg(null);
+        }
+      });
+    });
+    ul.querySelectorAll("[data-ass-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-ass-del");
+        var a = state.assessments.find(function (x) { return x.id === id; });
+        if (!a) return;
+        if (!confirm("确定删除测评「" + a.label + "」？已有分数会一并删除。")) return;
+        setMsg(null);
+        state.assessments = state.assessments.filter(function (x) { return x.id !== id; });
+        saveState();
+        renderAssessments();
+      });
+    });
+  }
+
+  function init() {
+    var stored = loadState();
+    if (stored && stored.fields && stored.assessments) {
+      state.fields = stored.fields;
+      state.assessments = stored.assessments;
+      state.emailNotify = stored.emailNotify || {};
+    } else {
+      state.fields = JSON.parse(JSON.stringify(DEFAULT_FIELDS));
+      state.assessments = JSON.parse(JSON.stringify(DEFAULT_ASSESS));
+      state.emailNotify = {};
+      saveState();
+    }
+    syncMailInputs();
+    renderFields();
+    renderAssessments();
+  }
+
+  document.getElementById("btn-mail-save").addEventListener("click", function () {
+    var btn = document.getElementById("btn-mail-save");
+    btn.disabled = true;
+    btn.textContent = "保存中…";
+    setTimeout(function () {
+      state.emailNotify = readMailFromInputs();
+      saveState();
+      setMsg("已保存 Agent 通知邮件模板。");
+      btn.disabled = false;
+      btn.textContent = "保存邮件模板";
+    }, 200);
+  });
+
+  document.getElementById("btn-mail-reset").addEventListener("click", function () {
+    state.emailNotify = {};
+    syncMailInputs();
+    saveState();
+    setMsg(null);
+  });
+
+  var nft = document.getElementById("new-field-type");
+  var nfo = document.getElementById("new-field-options");
+  nft.addEventListener("change", function () {
+    nfo.style.display = nft.value === "SELECT" ? "block" : "none";
+  });
+  nfo.style.display = nft.value === "SELECT" ? "block" : "none";
+
+  document.getElementById("btn-add-field").addEventListener("click", function () {
+    var label = document.getElementById("new-field-label").value.trim();
+    setMsg(null);
+    if (!label) {
+      setMsg("字段名称必填");
+      return;
+    }
+    var t = nft.value;
+    var options = null;
+    if (t === "SELECT") {
+      var arr = nfo.value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (arr.length === 0) {
+        setMsg("选项类型请填写至少一个选项");
+        return;
+      }
+      options = JSON.stringify(arr);
+    }
+    var key = slugKey(label);
+    if (state.fields.some(function (x) { return x.key === key; })) key = key + "_" + Date.now().toString(36);
+    var maxO = state.fields.reduce(function (m, x) { return Math.max(m, x.sortOrder); }, -1);
+    state.fields.push({
+      id: "fld-" + Date.now().toString(36),
+      key: key,
+      label: label,
+      type: t,
+      options: options,
+      numberMin: null,
+      numberMax: null,
+      inUse: true,
+      sortOrder: maxO + 1
+    });
+    document.getElementById("new-field-label").value = "";
+    nfo.value = "";
+    nft.value = "TEXT";
+    nfo.style.display = "none";
+    saveState();
+    renderFields();
+  });
+
+  document.getElementById("btn-add-assess").addEventListener("click", function () {
+    var label = document.getElementById("new-assess-label").value.trim();
+    setMsg(null);
+    if (!label) {
+      setMsg("测评名称必填");
+      return;
+    }
+    var maxScore = Number(document.getElementById("new-assess-max").value);
+    if (isNaN(maxScore) || maxScore < 1 || maxScore > 1000) maxScore = 100;
+    var key = slugKeyAssess(label);
+    if (state.assessments.some(function (x) { return x.key === key; })) key = key + "_" + Date.now().toString(36);
+    var maxO = state.assessments.reduce(function (m, x) { return Math.max(m, x.sortOrder); }, -1);
+    state.assessments.push({
+      id: "ass-" + Date.now().toString(36),
+      key: key,
+      label: label,
+      maxScore: maxScore,
+      inUse: true,
+      sortOrder: maxO + 1
+    });
+    document.getElementById("new-assess-label").value = "";
+    document.getElementById("new-assess-max").value = "100";
+    saveState();
+    renderAssessments();
+  });
+
+  function openModal(id) { document.getElementById(id).style.display = ""; }
+  function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+  document.getElementById("btn-open-about").addEventListener("click", function () { openModal("about-modal"); });
+  document.getElementById("about-backdrop").addEventListener("click", function () { closeModal("about-modal"); });
+  document.getElementById("about-close").addEventListener("click", function () { closeModal("about-modal"); });
+  document.getElementById("btn-open-agent").addEventListener("click", function () { openModal("agent-modal"); });
+  document.getElementById("agent-backdrop").addEventListener("click", function () { closeModal("agent-modal"); });
+  document.getElementById("agent-close").addEventListener("click", function () { closeModal("agent-modal"); });
+
+  var mascotSide = localStorage.getItem("chaopin_mascot_side") === "left" ? "left" : "right";
+  function applyMascotSide() {
+    var root = document.getElementById("mascot-root");
+    root.classList.remove("right", "left");
+    root.classList.add(mascotSide);
+    var hint = document.getElementById("mascot-hint");
+    var sideBtn = document.getElementById("mascot-side");
+    if (mascotSide === "right") {
+      hint.className = "mt-1 max-w-[4.5rem] text-[10px] leading-tight text-muted text-right pr-1";
+      sideBtn.className = "mt-1 text-[10px] text-muted underline decoration-dotted hover:text-fg text-right pr-1";
+      sideBtn.textContent = "换到左侧";
+    } else {
+      hint.className = "mt-1 max-w-[4.5rem] text-[10px] leading-tight text-muted text-left pl-1";
+      sideBtn.className = "mt-1 text-[10px] text-muted underline decoration-dotted hover:text-fg text-left pl-1";
+      sideBtn.textContent = "换到右侧";
+    }
+    sideBtn.style.cssText = "background:none;border:none;padding:0;cursor:pointer";
+  }
+  document.getElementById("mascot-root").addEventListener("mouseenter", function () {
+    document.getElementById("mascot-svg").setAttribute("width", "100");
+    document.getElementById("mascot-svg").setAttribute("height", "112");
+    document.getElementById("mascot-g").style.transform = "translateY(0)";
+  });
+  document.getElementById("mascot-root").addEventListener("mouseleave", function () {
+    document.getElementById("mascot-svg").setAttribute("width", "44");
+    document.getElementById("mascot-svg").setAttribute("height", "72");
+    document.getElementById("mascot-g").style.transform = "translateY(6px)";
+  });
+  document.getElementById("mascot-side").addEventListener("click", function () {
+    mascotSide = mascotSide === "right" ? "left" : "right";
+    localStorage.setItem("chaopin_mascot_side", mascotSide);
+    applyMascotSide();
+  });
+  document.getElementById("mascot-btn").addEventListener("click", function () {
+    var root = document.getElementById("mascot-root");
+    var right = root.classList.contains("right");
+    root.classList.remove(right ? "animate-mascot-jump-right" : "animate-mascot-jump-left");
+    void root.offsetWidth;
+    root.classList.add(right ? "animate-mascot-jump-right" : "animate-mascot-jump-left");
+    setTimeout(function () {
+      openModal("agent-modal");
+      root.classList.remove("animate-mascot-jump-right", "animate-mascot-jump-left");
+    }, 480);
+  });
+  applyMascotSide();
+
+  init();
+})();
+  </script>
+</body>
+</html>
